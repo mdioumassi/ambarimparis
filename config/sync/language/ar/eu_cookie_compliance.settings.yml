@@ -1,0 +1,7 @@
+popup_info:
+  value: '<h2>إدارة ملفات تعريف الارتباط</h2><p>يستخدم هذا الموقع ملفات تعريف ارتباط تقنية ضرورية لعمله، كما يستخدم بموافقتكم ملفات لقياس الزيارات. ويمكنكم قبول هذه الأخيرة أو رفضها.</p>'
+popup_agree_button_message: قبول
+popup_more_info_button_message: 'اعرف المزيد'
+disagree_button_label: رفض
+popup_find_more_button_message: 'اعرف المزيد'
+popup_hide_button_message: إخفاء

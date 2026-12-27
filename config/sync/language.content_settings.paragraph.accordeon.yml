@@ -1,0 +1,16 @@
+uuid: 6a81ae55-9600-42fc-bd85-65c81cfc1b92
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.accordeon
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.accordeon
+target_entity_type_id: paragraph
+target_bundle: accordeon
+default_langcode: site_default
+language_alterable: false

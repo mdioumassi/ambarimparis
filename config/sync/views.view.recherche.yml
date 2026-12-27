@@ -3,10 +3,8 @@ langcode: fr
 status: true
 dependencies:
   config:
-    - core.entity_view_mode.node.teaser
     - search_api.index.contenu_site
   module:
-    - node
     - search_api
     - user
 id: recherche
@@ -175,6 +173,13 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
+        search_api_language:
+          id: search_api_language
+          table: search_api_index_contenu_site
+          field: search_api_language
+          plugin_id: search_api_language
+          value:
+            '***LANGUAGE_language_content***': '***LANGUAGE_language_content***'
       style:
         type: default
         options:
@@ -201,10 +206,13 @@ display:
       max-age: -1
       contexts:
         - 'languages:language_interface'
+        - url
         - url.query_args
         - 'user.node_grants:view'
         - user.permissions
-      tags: {  }
+      tags:
+        - 'config:search_api.index.contenu_site'
+        - 'search_api_list:contenu_site'
   page_1:
     id: page_1
     display_title: Page
@@ -217,7 +225,10 @@ display:
       max-age: -1
       contexts:
         - 'languages:language_interface'
+        - url
         - url.query_args
         - 'user.node_grants:view'
         - user.permissions
-      tags: {  }
+      tags:
+        - 'config:search_api.index.contenu_site'
+        - 'search_api_list:contenu_site'

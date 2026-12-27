@@ -26,7 +26,9 @@
       </div>
     {% endif %}
     {% if site_slogan %}
-      <div class="site-slogan" lang="ar" dir="rtl">{{ site_slogan }}</div>
+      {# En arabe, le slogan porte le nom français : suivre son écriture. #}
+      {% set slogan_lang = site_slogan|render|striptags matches '/\\p{Arabic}/u' ? 'ar' : 'fr' %}
+      <div class="site-slogan" lang="{{ slogan_lang }}" dir="auto">{{ site_slogan }}</div>
     {% endif %}
   </div>
 {% endblock %}

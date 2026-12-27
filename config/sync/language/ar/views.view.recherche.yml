@@ -1,0 +1,28 @@
+label: البحث
+display:
+  default:
+    display_options:
+      title: البحث
+      pager:
+        options:
+          tags:
+            next: 'التالي ›'
+            previous: '‹ السابق'
+            first: '« الأولى'
+            last: 'الأخيرة »'
+          expose:
+            items_per_page_label: 'العناصر في الصفحة'
+            items_per_page_options_all_label: '- الكل -'
+      exposed_form:
+        options:
+          submit_button: ابحث
+          reset_button_label: 'إعادة ضبط'
+          exposed_sorts_label: 'ترتيب حسب'
+      empty:
+        area_text_custom:
+          content: 'لا توجد نتائج مطابقة لبحثكم.'
+      filters:
+        search_api_fulltext:
+          expose:
+            label: البحث
+            description: 'ابحث بكلمة مفتاحية (3 أحرف على الأقل)'

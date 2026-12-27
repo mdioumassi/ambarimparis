@@ -1,0 +1,16 @@
+uuid: f18799ca-08d2-4d95-8f5a-d776d027ef7d
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.mise_en_avant
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.mise_en_avant
+target_entity_type_id: paragraph
+target_bundle: mise_en_avant
+default_langcode: site_default
+language_alterable: false

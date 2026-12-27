@@ -1,0 +1,16 @@
+uuid: 12e74dca-6035-41e2-b322-3d0751cff593
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.texte
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.texte
+target_entity_type_id: paragraph
+target_bundle: texte
+default_langcode: site_default
+language_alterable: false

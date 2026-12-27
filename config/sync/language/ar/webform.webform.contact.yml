@@ -1,8 +1,19 @@
-title: تواصل
+title: 'اتصل بنا'
 settings:
-  confirmation_message: 'أُرسلت رسالتك.'
+  confirmation_message: 'تم إرسال رسالتكم بنجاح. سنرد عليكم في أقرب الآجال.'
 handlers:
   email_confirmation:
     label: 'تأكيد البريد الإلكتروني'
   email_notification:
     label: 'إشعارات البريد'
+elements: |
+  nom:
+    '#title': 'الاسم الكامل'
+  email:
+    '#title': 'البريد الإلكتروني'
+  sujet:
+    '#title': الموضوع
+  message:
+    '#title': الرسالة
+  actions:
+    '#submit__label': إرسال

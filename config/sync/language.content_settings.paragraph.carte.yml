@@ -1,0 +1,16 @@
+uuid: 5013f187-88fa-4fef-b38e-b7463c34e2a7
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.carte
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.carte
+target_entity_type_id: paragraph
+target_bundle: carte
+default_langcode: site_default
+language_alterable: false

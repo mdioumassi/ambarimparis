@@ -1,0 +1,31 @@
+label: الإجراءات
+display:
+  default:
+    display_options:
+      title: 'الإجراءات القنصلية'
+      pager:
+        options:
+          tags:
+            next: 'التالي ›'
+            previous: '‹ السابق'
+            first: '« الأولى'
+            last: 'الأخيرة »'
+          expose:
+            items_per_page_label: 'العناصر في الصفحة'
+            items_per_page_options_all_label: '- الكل -'
+      exposed_form:
+        options:
+          submit_button: تصفية
+          reset_button_label: 'إعادة ضبط'
+          exposed_sorts_label: 'ترتيب حسب'
+      empty:
+        area_text_custom:
+          content: 'لا يوجد إجراء يطابق هذا الخيار.'
+      filters:
+        field_service_target_id:
+          expose:
+            label: القسم
+  page_1:
+    display_options:
+      menu:
+        title: 'الإجراءات القنصلية'

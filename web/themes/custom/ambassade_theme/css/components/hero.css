@@ -54,6 +54,13 @@
 
 .hero__search .form-item {
   flex: 1;
+  max-width: none;
+  margin: 0;
+}
+
+/* Neutralise le flottement et la marge RTL des formulaires en ligne. */
+[dir='rtl'] .hero__search .form--inline .form-item {
+  float: none;
   margin: 0;
 }
 

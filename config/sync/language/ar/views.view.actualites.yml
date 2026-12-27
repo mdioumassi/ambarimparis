@@ -1,0 +1,39 @@
+label: الأخبار
+display:
+  default:
+    display_options:
+      title: الأخبار
+      pager:
+        options:
+          tags:
+            next: 'التالي ›'
+            previous: '‹ السابق'
+            first: '« الأولى'
+            last: 'الأخيرة »'
+          expose:
+            items_per_page_label: 'العناصر في الصفحة'
+            items_per_page_options_all_label: '- الكل -'
+      exposed_form:
+        options:
+          submit_button: تصفية
+          reset_button_label: 'إعادة ضبط'
+          exposed_sorts_label: 'ترتيب حسب'
+      empty:
+        area_text_custom:
+          content: 'لم تُنشر أي أخبار حتى الآن.'
+      filters:
+        field_type_actualite_target_id:
+          expose:
+            label: النوع
+  block_1:
+    display_options:
+      use_more_text: 'جميع الأخبار'
+  feed_1:
+    display_options:
+      style:
+        options:
+          description: 'أخبار سفارة موريتانيا في فرنسا'
+  page_1:
+    display_options:
+      menu:
+        title: الأخبار

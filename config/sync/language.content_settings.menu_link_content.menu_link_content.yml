@@ -1,0 +1,15 @@
+uuid: 83402f0a-abba-48dc-b3b7-c40f3b58e7d9
+langcode: fr
+status: true
+dependencies:
+  module:
+    - content_translation
+    - menu_link_content
+third_party_settings:
+  content_translation:
+    enabled: true
+id: menu_link_content.menu_link_content
+target_entity_type_id: menu_link_content
+target_bundle: menu_link_content
+default_langcode: site_default
+language_alterable: false

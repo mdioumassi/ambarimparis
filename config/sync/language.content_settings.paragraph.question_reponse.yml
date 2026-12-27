@@ -1,0 +1,16 @@
+uuid: d43f0043-33d3-4c49-bba1-e46bed1980cb
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.question_reponse
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.question_reponse
+target_entity_type_id: paragraph
+target_bundle: question_reponse
+default_langcode: site_default
+language_alterable: false

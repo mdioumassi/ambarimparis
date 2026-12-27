@@ -1,0 +1,16 @@
+uuid: d8b5b82a-5deb-4171-8db3-6b5aa4e310cf
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.formulaire
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.formulaire
+target_entity_type_id: paragraph
+target_bundle: formulaire
+default_langcode: site_default
+language_alterable: false

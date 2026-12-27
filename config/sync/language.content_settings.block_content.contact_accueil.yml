@@ -1,0 +1,16 @@
+uuid: 7b0d2540-2cee-40c8-8235-f9edc62835cc
+langcode: fr
+status: true
+dependencies:
+  config:
+    - block_content.type.contact_accueil
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: block_content.contact_accueil
+target_entity_type_id: block_content
+target_bundle: contact_accueil
+default_langcode: site_default
+language_alterable: false

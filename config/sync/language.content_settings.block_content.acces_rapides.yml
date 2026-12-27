@@ -1,0 +1,16 @@
+uuid: 6a07414b-fb19-4d24-8e0f-5255320f0ae8
+langcode: fr
+status: true
+dependencies:
+  config:
+    - block_content.type.acces_rapides
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: block_content.acces_rapides
+target_entity_type_id: block_content
+target_bundle: acces_rapides
+default_langcode: site_default
+language_alterable: false

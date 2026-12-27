@@ -1,0 +1,16 @@
+uuid: 8e6fc40e-ce41-4d9a-8645-67391482cf55
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.grille_de_cartes
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.grille_de_cartes
+target_entity_type_id: paragraph
+target_bundle: grille_de_cartes
+default_langcode: site_default
+language_alterable: false

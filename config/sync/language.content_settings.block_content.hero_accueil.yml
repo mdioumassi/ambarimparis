@@ -1,0 +1,16 @@
+uuid: 603a0e05-1a6b-477a-9156-ca46724d8357
+langcode: fr
+status: true
+dependencies:
+  config:
+    - block_content.type.hero_accueil
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: block_content.hero_accueil
+target_entity_type_id: block_content
+target_bundle: hero_accueil
+default_langcode: site_default
+language_alterable: false
