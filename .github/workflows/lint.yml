@@ -1,0 +1,27 @@
+# Équivalent GitHub des jobs lint:phpcs et lint:phpstan de .gitlab-ci.yml.
+name: Lint
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: gd, zip, pdo_mysql
+          coverage: none
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - name: PHPCS
+        run: vendor/bin/phpcs --standard=Drupal,DrupalPractice --extensions=php,module,inc,install,test,profile,theme web/modules/custom web/themes/custom scripts
+      - name: PHPStan
+        if: success() || failure()
+        run: vendor/bin/phpstan analyse --no-progress
