@@ -294,3 +294,7 @@
 [dir='rtl'] .hero__action .card__more::after {
   content: ' ←';
 }
+
+[dir='rtl'] .region-news .more-link a::after {
+  content: ' ←';
+}

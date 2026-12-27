@@ -25,3 +25,13 @@
   color: var(--color-text-muted);
   line-height: var(--line-height-base);
 }
+
+/* Chaque ligne suit son propre sens d'écriture : un numéro de téléphone ou une
+   adresse en caractères latins ne doit pas s'inverser en arabe. */
+.infos-pratiques__column p {
+  unicode-bidi: plaintext;
+}
+
+[dir='rtl'] .infos-pratiques__column p {
+  text-align: right;
+}
