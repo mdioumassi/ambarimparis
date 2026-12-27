@@ -18,9 +18,9 @@
   {% endif %}
   <div class="{{ is_hero ? '' : 'card__body' }}">
     {% if is_hero %}
-      <svg class="hero__action-icon" aria-hidden="true"><use href="#icon-passport"></use></svg>
+      <svg class="hero__action-icon" aria-hidden="true"><use href="#icon-{{ paragraph.field_icone.value|default('passport') }}"></use></svg>
     {% elseif not content.field_image|render %}
-      <svg class="card__icon" aria-hidden="true"><use href="#icon-document"></use></svg>
+      <svg class="card__icon" aria-hidden="true"><use href="#icon-{{ paragraph.field_icone.value|default('document') }}"></use></svg>
     {% endif %}
     <h3 class="{{ is_hero ? 'hero__action-title' : 'card__title' }}">
       {% if link_item %}
@@ -33,6 +33,10 @@
       <div class="{{ is_hero ? 'hero__action-description' : 'card__excerpt' }}">
         {{ content.field_texte_court }}
       </div>
+    {% endif %}
+    {% if link_item and link_item.title %}
+      {# Décoratif : le titre porte déjà le lien de la carte. #}
+      <span class="card__more" aria-hidden="true">{{ link_item.title }}</span>
     {% endif %}
   </div>
 </div>

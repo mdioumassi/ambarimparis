@@ -26,7 +26,12 @@
   gap: var(--space-6);
 }
 
-.footer-grid > .block h2 {
+/* L'enveloppe de région ne doit pas occuper à elle seule une colonne. */
+.footer-grid > .region {
+  display: contents;
+}
+
+.footer-grid .block h2 {
   margin-block: 0 var(--space-3);
   font-size: var(--font-size-base);
   color: var(--color-gold-500);
@@ -82,4 +87,10 @@
   color: var(--color-white);
   text-decoration: none;
   font-weight: var(--font-weight-semibold);
+}
+
+/* Plus spécifique que "ul.links a.is-active" (noir, illisible sur ce fond). */
+.site-footer__bottom .language-switcher-language-url ul a.is-active {
+  color: var(--color-gold-500);
+  text-decoration: underline;
 }

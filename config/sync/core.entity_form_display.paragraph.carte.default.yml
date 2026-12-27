@@ -3,6 +3,7 @@ langcode: fr
 status: true
 dependencies:
   config:
+    - field.field.paragraph.carte.field_icone
     - field.field.paragraph.carte.field_image
     - field.field.paragraph.carte.field_lien
     - field.field.paragraph.carte.field_texte_court
@@ -12,7 +13,13 @@ id: paragraph.carte.default
 targetEntityType: paragraph
 bundle: carte
 mode: default
-content: {  }
+content:
+  field_icone:
+    type: options_select
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
 hidden:
   created: true
   field_image: true

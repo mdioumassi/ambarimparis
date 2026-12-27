@@ -20,6 +20,7 @@ use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\node\Entity\Node;
 use Drupal\paragraphs\Entity\Paragraph;
 use Drupal\menu_link_content\Entity\MenuLinkContent;
+use Drupal\views\Entity\View;
 
 /**
  * Creates a field (storage + instance) on a block_content bundle if absent.
@@ -48,11 +49,15 @@ function lot7_add_field(string $bundle, string $field_name, string $type, string
   }
   \Drupal::service('entity_display.repository')
     ->getFormDisplay('block_content', $bundle)
-    ->setComponent($field_name, ['type' => in_array($type, ['text_long'], true) ? 'text_textarea' : 'string_textfield'])
+    ->setComponent($field_name, ['type' => in_array($type, ['text_long'], TRUE) ? 'text_textarea' : 'string_textfield'])
     ->save();
   \Drupal::service('entity_display.repository')
     ->getViewDisplay('block_content', $bundle)
-    ->setComponent($field_name, ['type' => in_array($type, ['text_long'], true) ? 'text_default' : 'string'])
+    ->setComponent($field_name, [
+      'type' => in_array($type, ['text_long'], TRUE) ? 'text_default' : 'string',
+      // Les gabarits affichent déjà leurs propres titres.
+      'label' => 'hidden',
+    ])
     ->save();
 }
 
@@ -107,6 +112,7 @@ if ($hero = lot7_block_content('hero_accueil')) {
     $actions[$i]->set('field_titre', $titre);
     $actions[$i]->set('field_texte_court', ['value' => $texte, 'format' => 'basic_html']);
     $actions[$i]->set('field_lien', ['uri' => 'internal:' . $lien, 'title' => 'Accéder']);
+    $actions[$i]->set('field_icone', ['calendar', 'visa', 'passport'][$i]);
     $actions[$i]->save();
   }
   echo "Hero actions updated.\n";
@@ -115,7 +121,9 @@ if ($hero = lot7_block_content('hero_accueil')) {
 // --- 3. Grille « Toutes vos démarches » -----------------------------------
 $services = [];
 foreach (['visas' => 'Service des visas', 'etat_civil' => "Service de l'état civil"] as $key => $name) {
-  $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties(['vid' => 'services', 'name' => $name]);
+  $terms = \Drupal::entityTypeManager()
+    ->getStorage('taxonomy_term')
+    ->loadByProperties(['vid' => 'services', 'name' => $name]);
   $services[$key] = $terms ? reset($terms) : NULL;
 }
 
@@ -130,16 +138,26 @@ if ($acces = lot7_block_content('acces_rapides')) {
       $old_card->delete();
     }
 
+    $visas_url = $services['visas'] ? '/demarches?service=' . $services['visas']->id() : '/demarches';
+    $etat_civil_url = $services['etat_civil'] ? '/demarches?service=' . $services['etat_civil']->id() : '/demarches';
     $demarche_cards = [
-      ['Visas', 'Court séjour, affaires, tourisme', $services['visas'] ? '/demarches?service=' . $services['visas']->id() : '/demarches'],
+      ['Visas', 'Court séjour, affaires, tourisme', $visas_url],
       ['Passeports & CNI', 'Première demande et renouvellement', '/demarches'],
-      ['État civil', 'Naissance, mariage, décès', $services['etat_civil'] ? '/demarches?service=' . $services['etat_civil']->id() : '/demarches'],
+      ['État civil', 'Naissance, mariage, décès', $etat_civil_url],
       ['Procurations & légalisations', 'Actes et signatures certifiés', '/demarches'],
       // "[À VALIDER]" : aucune démarche « laissez-passer » n'existe encore
       // dans le contenu de démonstration (cf. 016) ; lien générique en
       // attendant la fiche dédiée.
       ['Laissez-passer', "Documents de voyage d'urgence", '/demarches'],
       ['Espace étudiants', 'Bourses, attestations, inscriptions', '/demarches'],
+    ];
+    $icones = [
+      'Visas' => 'visa',
+      'Passeports & CNI' => 'passport',
+      'État civil' => 'family',
+      'Procurations & légalisations' => 'stamp',
+      'Laissez-passer' => 'travel',
+      'Espace étudiants' => 'student',
     ];
     $new_cards = [];
     foreach ($demarche_cards as [$titre, $texte, $lien]) {
@@ -148,6 +166,7 @@ if ($acces = lot7_block_content('acces_rapides')) {
         'field_titre' => $titre,
         'field_texte_court' => ['value' => $texte, 'format' => 'basic_html'],
         'field_lien' => ['uri' => 'internal:' . $lien, 'title' => 'Consulter la fiche'],
+        'field_icone' => $icones[$titre],
       ]);
       $card->save();
       $new_cards[] = $card;
@@ -207,13 +226,16 @@ foreach (['La Mauritanie', 'Espace étudiants'] as $title) {
   }
 }
 
-// --- 7. Menu principal (ordre et entrées de la maquette) ------------------
+/**
+ * Returns the internal URI of the node with this title, or of the front page.
+ */
 function lot7_node_url(string $title): string {
   $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['title' => $title]);
   $node = reset($nodes);
   return $node ? 'internal:/node/' . $node->id() : 'internal:/';
 }
 
+// --- 7. Menu principal (ordre et entrées de la maquette) ------------------
 $main_links = [
   ['title' => 'Démarches consulaires', 'uri' => 'internal:/demarches', 'weight' => 0],
   ['title' => 'Espace étudiants', 'uri' => lot7_node_url('Espace étudiants'), 'weight' => 1],
@@ -320,39 +342,49 @@ else {
 
 // --- 10. Vue « Actualités » : affichage bloc (3 dernières) -----------------
 $view_storage = \Drupal::entityTypeManager()->getStorage('view');
-/** @var \Drupal\views\Entity\View $actualites_view */
 $actualites_view = $view_storage->load('actualites');
+assert($actualites_view instanceof View);
 $displays = $actualites_view->get('display');
-{
-  $displays['block_1'] = [
-    'id' => 'block_1',
-    'display_title' => 'Bloc accueil',
-    'display_plugin' => 'block',
-    'position' => 3,
-    'display_options' => [
-      'display_extenders' => [],
-      'pager' => [
-        'type' => 'some',
-        'options' => ['offset' => 0, 'items_per_page' => 3],
-      ],
-      'use_more' => TRUE,
-      'use_more_always' => TRUE,
-      'use_more_text' => 'Toutes les actualités',
-      'link_display' => 'page_1',
-      'defaults' => ['pager' => FALSE, 'use_more' => FALSE, 'use_more_always' => FALSE, 'use_more_text' => FALSE, 'link_display' => FALSE],
+// Bloc d'accueil : mêmes filtres que la page, sans le filtre exposé « Type ».
+$block_filters = $displays['default']['display_options']['filters'];
+unset($block_filters['field_type_actualite_target_id']);
+$displays['page_1']['display_options']['menu']['weight'] = 4;
+$displays['block_1'] = [
+  'id' => 'block_1',
+  'display_title' => 'Bloc accueil',
+  'display_plugin' => 'block',
+  'position' => 3,
+  'display_options' => [
+    'display_extenders' => [],
+    'filters' => $block_filters,
+    'pager' => [
+      'type' => 'some',
+      'options' => ['offset' => 0, 'items_per_page' => 3],
     ],
-    'cache_metadata' => [
-      'max-age' => -1,
-      'contexts' => ['languages:language_interface', 'url.query_args', 'user.node_grants:view', 'user.permissions'],
-      'tags' => [],
+    'use_more' => TRUE,
+    'use_more_always' => TRUE,
+    'use_more_text' => 'Toutes les actualités',
+    'link_display' => 'page_1',
+    'defaults' => [
+      'filters' => FALSE,
+      'filter_groups' => TRUE,
+      'pager' => FALSE,
+      'use_more' => FALSE,
+      'use_more_always' => FALSE,
+      'use_more_text' => FALSE,
+      'link_display' => FALSE,
     ],
-  ];
-  $actualites_view->set('display', $displays);
-  $actualites_view->save();
-  echo "View display updated: actualites/block_1\n";
-}
+  ],
+  'cache_metadata' => [
+    'max-age' => -1,
+    'contexts' => ['languages:language_interface', 'url.query_args', 'user.node_grants:view', 'user.permissions'],
+    'tags' => [],
+  ],
+];
+$actualites_view->set('display', $displays);
+$actualites_view->save();
+echo "View display updated: actualites/block_1\n";
 
-// --- 11. Placement des blocs (régions topbar / news / footer) -------------
 /**
  * Creates or updates a block placement.
  *
@@ -373,6 +405,7 @@ function lot7_place_block(string $id, array $config): void {
   echo 'Block placed/updated: ' . $id . "\n";
 }
 
+// --- 11. Placement des blocs (régions topbar / news / footer) -------------
 lot7_place_block('ambassade_topbar_urgences', [
   'region' => 'topbar',
   'weight' => -10,
@@ -474,7 +507,7 @@ lot7_place_block('ambassade_actualites_accueil', [
     'label' => 'Actualités & communiqués',
     'label_display' => '1',
     'provider' => 'views',
-    'views_label' => '',
+    'views_label' => 'Actualités & communiqués',
     'items_per_page' => 'none',
   ],
   'visibility' => [

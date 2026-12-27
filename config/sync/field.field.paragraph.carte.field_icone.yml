@@ -1,0 +1,21 @@
+uuid: 6297d7b2-d8a7-49b8-9b45-97afe335a158
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_icone
+    - paragraphs.paragraphs_type.carte
+  module:
+    - options
+id: paragraph.carte.field_icone
+field_name: field_icone
+entity_type: paragraph
+bundle: carte
+label: Icône
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

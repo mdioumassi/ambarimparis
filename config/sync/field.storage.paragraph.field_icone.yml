@@ -1,0 +1,45 @@
+uuid: b42d0c13-3d21-49ec-b53e-f6148d80332e
+langcode: fr
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_icone
+field_name: field_icone
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: calendar
+      label: Calendrier
+    -
+      value: visa
+      label: Visa
+    -
+      value: passport
+      label: "Passeport / carte d'identité"
+    -
+      value: family
+      label: 'État civil'
+    -
+      value: stamp
+      label: Tampon
+    -
+      value: travel
+      label: Voyage
+    -
+      value: student
+      label: Étudiants
+    -
+      value: document
+      label: Document
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
