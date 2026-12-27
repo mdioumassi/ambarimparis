@@ -112,6 +112,7 @@ if ($hero = lot7_block_content('hero_accueil')) {
     $actions[$i]->set('field_titre', $titre);
     $actions[$i]->set('field_texte_court', ['value' => $texte, 'format' => 'basic_html']);
     $actions[$i]->set('field_lien', ['uri' => 'internal:' . $lien, 'title' => 'Accéder']);
+    $actions[$i]->set('field_icone', ['calendar', 'visa', 'passport'][$i]);
     $actions[$i]->save();
   }
   echo "Hero actions updated.\n";
@@ -150,6 +151,14 @@ if ($acces = lot7_block_content('acces_rapides')) {
       ['Laissez-passer', "Documents de voyage d'urgence", '/demarches'],
       ['Espace étudiants', 'Bourses, attestations, inscriptions', '/demarches'],
     ];
+    $icones = [
+      'Visas' => 'visa',
+      'Passeports & CNI' => 'passport',
+      'État civil' => 'family',
+      'Procurations & légalisations' => 'stamp',
+      'Laissez-passer' => 'travel',
+      'Espace étudiants' => 'student',
+    ];
     $new_cards = [];
     foreach ($demarche_cards as [$titre, $texte, $lien]) {
       $card = Paragraph::create([
@@ -157,6 +166,7 @@ if ($acces = lot7_block_content('acces_rapides')) {
         'field_titre' => $titre,
         'field_texte_court' => ['value' => $texte, 'format' => 'basic_html'],
         'field_lien' => ['uri' => 'internal:' . $lien, 'title' => 'Consulter la fiche'],
+        'field_icone' => $icones[$titre],
       ]);
       $card->save();
       $new_cards[] = $card;
@@ -497,7 +507,7 @@ lot7_place_block('ambassade_actualites_accueil', [
     'label' => 'Actualités & communiqués',
     'label_display' => '1',
     'provider' => 'views',
-    'views_label' => '',
+    'views_label' => 'Actualités & communiqués',
     'items_per_page' => 'none',
   ],
   'visibility' => [

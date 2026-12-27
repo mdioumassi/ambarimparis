@@ -82,17 +82,24 @@
 }
 
 /* Libellés courts et natifs, quelle que soit la langue de l'interface. */
-.topbar .language-switcher-language-url a::before {
+.topbar .language-switcher-language-url a::before,
+.site-footer__bottom .language-switcher-language-url a::before {
   font-size: var(--font-size-sm);
 }
 
-.topbar .language-switcher-language-url a[hreflang='fr']::before {
+.topbar .language-switcher-language-url a[hreflang='fr']::before,
+.site-footer__bottom .language-switcher-language-url a[hreflang='fr']::before {
   content: 'FR';
 }
 
-.topbar .language-switcher-language-url a[hreflang='ar']::before {
+.topbar .language-switcher-language-url a[hreflang='ar']::before,
+.site-footer__bottom .language-switcher-language-url a[hreflang='ar']::before {
   content: 'العربية';
   font-family: var(--font-arabic);
+}
+
+.site-footer__bottom .language-switcher-language-url a {
+  font-size: 0;
 }
 
 .topbar .language-switcher-language-url a:hover {

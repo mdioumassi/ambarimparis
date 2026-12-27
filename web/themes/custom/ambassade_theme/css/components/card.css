@@ -275,3 +275,22 @@
 .highlight__title {
   margin-block-start: 0;
 }
+
+/* Lien décoratif « Accéder » / « Consulter la fiche » des cartes d'accueil. */
+.card-grid .card__more,
+.hero__action .card__more {
+  margin-block-start: auto;
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.card-grid .card__more::after,
+.hero__action .card__more::after {
+  content: ' →';
+}
+
+[dir='rtl'] .card-grid .card__more::after,
+[dir='rtl'] .hero__action .card__more::after {
+  content: ' ←';
+}

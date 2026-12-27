@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.paragraph.hero_action
+    - field.field.paragraph.carte.field_icone
     - field.field.paragraph.carte.field_image
     - field.field.paragraph.carte.field_lien
     - field.field.paragraph.carte.field_texte_court
@@ -24,6 +25,7 @@ content:
     weight: 1
     region: content
 hidden:
+  field_icone: true
   field_image: true
   field_lien: true
   field_titre: true
