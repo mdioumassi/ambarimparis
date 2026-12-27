@@ -17,21 +17,21 @@ mode: default
 content:
   field_adresse:
     type: text_default
-    label: above
+    label: hidden
     settings: {  }
     third_party_settings: {  }
     weight: 17
     region: content
   field_contact_infos:
     type: text_default
-    label: above
+    label: hidden
     settings: {  }
     third_party_settings: {  }
     weight: 18
     region: content
   field_horaires:
     type: text_default
-    label: above
+    label: hidden
     settings: {  }
     third_party_settings: {  }
     weight: 16

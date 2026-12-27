@@ -222,7 +222,8 @@
   column-gap: var(--space-4);
 }
 
-.region-news .block > .view {
+.region-news .views-element-container,
+.region-news .view {
   display: contents;
 }
 
