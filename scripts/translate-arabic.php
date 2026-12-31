@@ -208,6 +208,11 @@ $ar = [
   'Refuser' => 'رفض',
   'En savoir plus' => 'اعرف المزيد',
   'Masquer' => 'إخفاء',
+  '<h2>Vos choix en matière de cookies</h2><p>Vous avez accepté le dépôt de cookies. Vous pouvez retirer votre consentement à tout moment.</p>' => '<h2>خياراتكم بشأن ملفات تعريف الارتباط</h2><p>لقد وافقتم على استخدام ملفات تعريف الارتباط. ويمكنكم سحب موافقتكم في أي وقت.</p>',
+  'Gérer les cookies' => 'إدارة ملفات الارتباط',
+  'Retirer mon consentement' => 'سحب موافقتي',
+  'Enregistrer mes choix' => 'حفظ خياراتي',
+  'Accepter tous les cookies' => 'قبول جميع ملفات تعريف الارتباط',
 
   // Balise meta "description" par défaut.
   "Site officiel de l'Ambassade de la République Islamique de Mauritanie en France : démarches consulaires, actualités et informations pratiques." => "الموقع الرسمي لـ «{$embassy}»: الإجراءات القنصلية والأخبار والمعلومات العملية.",
@@ -340,6 +345,8 @@ $keys = [
   'items_per_page_options_all_label', 'next', 'previous', 'first', 'last', 'use_more_text',
   'confirmation_message', 'value', 'popup_agree_button_message', 'popup_more_info_button_message',
   'popup_find_more_button_message', 'popup_hide_button_message', 'disagree_button_label',
+  'withdraw_tab_button_label', 'withdraw_action_button_label',
+  'save_preferences_button_label', 'accept_all_categories_button_label',
 ];
 $language_manager = \Drupal::languageManager();
 assert($language_manager instanceof ConfigurableLanguageManagerInterface);

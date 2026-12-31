@@ -5,3 +5,9 @@ popup_more_info_button_message: 'اعرف المزيد'
 disagree_button_label: رفض
 popup_find_more_button_message: 'اعرف المزيد'
 popup_hide_button_message: إخفاء
+withdraw_message:
+  value: '<h2>خياراتكم بشأن ملفات تعريف الارتباط</h2><p>لقد وافقتم على استخدام ملفات تعريف الارتباط. ويمكنكم سحب موافقتكم في أي وقت.</p>'
+withdraw_tab_button_label: 'إدارة ملفات الارتباط'
+withdraw_action_button_label: 'سحب موافقتي'
+save_preferences_button_label: 'حفظ خياراتي'
+accept_all_categories_button_label: 'قبول جميع ملفات تعريف الارتباط'
