@@ -5,3 +5,11 @@ links:
     path: /
     priority: '1.0'
     changefreq: daily
+  -
+    path: /demarches
+    priority: '0.8'
+    changefreq: weekly
+  -
+    path: /actualites
+    priority: '0.8'
+    changefreq: weekly

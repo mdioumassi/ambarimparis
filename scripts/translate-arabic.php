@@ -208,6 +208,9 @@ $ar = [
   'Refuser' => 'رفض',
   'En savoir plus' => 'اعرف المزيد',
   'Masquer' => 'إخفاء',
+
+  // Balise meta "description" par défaut.
+  "Site officiel de l'Ambassade de la République Islamique de Mauritanie en France : démarches consulaires, actualités et informations pratiques." => "الموقع الرسمي لـ «{$embassy}»: الإجراءات القنصلية والأخبار والمعلومات العملية.",
 ];
 
 // Chaînes du thème passées à t() (la source est déjà en français).
@@ -341,7 +344,7 @@ $keys = [
 $language_manager = \Drupal::languageManager();
 assert($language_manager instanceof ConfigurableLanguageManagerInterface);
 $names = array_merge(
-  ['system.site', 'eu_cookie_compliance.settings', 'webform.webform.contact'],
+  ['system.site', 'eu_cookie_compliance.settings', 'metatag.metatag_defaults.global', 'webform.webform.contact'],
   \Drupal::configFactory()->listAll('block.block.ambassade_'),
   ['views.view.actualites', 'views.view.demarches', 'views.view.recherche'],
 );

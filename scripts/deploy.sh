@@ -18,6 +18,9 @@ vendor/bin/drush state:set system.maintenance_mode 1 --input-format=integer
 echo "==> Running deploy hooks (update.php, config import, cache rebuild)"
 vendor/bin/drush deploy -y
 
+echo "==> Regenerating the XML sitemap"
+vendor/bin/drush simple-sitemap:generate
+
 echo "==> Disabling maintenance mode"
 vendor/bin/drush state:set system.maintenance_mode 0 --input-format=integer
 
