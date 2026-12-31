@@ -42,4 +42,19 @@ Node::create([
   'moderation_state' => 'published',
 ])->save();
 
+// La configuration désigne /node/5 comme accueil : absent d'un site neuf, il
+// ferait auditer une page 404.
+$front = \Drupal::config('system.site')->get('page.front');
+if (!\Drupal::service('path.validator')->isValid($front)) {
+  $home = Node::create([
+    'type' => 'page',
+    'title' => 'Accueil',
+    'moderation_state' => 'published',
+  ]);
+  $home->save();
+  \Drupal::configFactory()->getEditable('system.site')
+    ->set('page.front', '/node/' . $home->id())
+    ->save();
+}
+
 echo "CI demo content created.\n";

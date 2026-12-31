@@ -34,3 +34,7 @@
 .DS_Store
 Thumbs.db
 /node_modules/
+
+# Rapports Lighthouse CI
+/.lighthouseci/
+/lighthouse-reports/

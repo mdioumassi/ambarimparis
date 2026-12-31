@@ -136,6 +136,10 @@ test:lighthouse:
     - php -S 127.0.0.1:8888 -t web >/tmp/php-server.log 2>&1 &
     - sleep 3
     - lhci autorun --config=.lighthouserc.json
+  artifacts:
+    when: always
+    paths:
+      - lighthouse-reports/
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH == "main"'

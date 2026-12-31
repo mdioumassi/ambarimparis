@@ -1,0 +1,70 @@
+# Équivalent GitHub des jobs test:a11y et test:lighthouse de .gitlab-ci.yml.
+name: Audits
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: ${{ matrix.audit }}
+    runs-on: ubuntu-latest
+    # Non bloquant tant que les défauts connus ne sont pas corrigés.
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        audit: [accessibilite, lighthouse]
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: drupal
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: gd, zip, pdo_mysql
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      # Site jetable installé depuis config/sync, avec du contenu de démonstration.
+      - name: Installer le site
+        run: |
+          vendor/bin/drush site-install --existing-config --db-url=mysql://root:root@127.0.0.1:3306/drupal -y
+          vendor/bin/drush php:script scripts/ci-demo-content.php
+          vendor/bin/drush cache:rebuild
+      - name: Démarrer le serveur
+        working-directory: web
+        run: |
+          php -S 127.0.0.1:8888 .ht.router.php >/tmp/php-server.log 2>&1 &
+          timeout 60 sh -c 'until curl -sf -o /dev/null http://127.0.0.1:8888/; do sleep 2; done'
+      - name: pa11y-ci
+        if: matrix.audit == 'accessibilite'
+        env:
+          PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: 'true'
+        run: |
+          export PUPPETEER_EXECUTABLE_PATH="$(command -v google-chrome)"
+          npx --yes pa11y-ci@5 --config .pa11yci.json
+      - name: Lighthouse CI
+        if: matrix.audit == 'lighthouse'
+        run: npx --yes @lhci/cli@0.18 autorun --config=.lighthouserc.json
+      - name: Publier les rapports Lighthouse
+        if: matrix.audit == 'lighthouse' && !cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: lighthouse-reports/
