@@ -13,8 +13,8 @@ jobs:
   audit:
     name: ${{ matrix.audit }}
     runs-on: ubuntu-latest
-    # Non bloquant tant que les défauts connus ne sont pas corrigés.
-    continue-on-error: true
+    # L'audit d'accessibilité bloque ; Lighthouse reste indicatif.
+    continue-on-error: ${{ matrix.audit == 'lighthouse' }}
     strategy:
       fail-fast: false
       matrix:

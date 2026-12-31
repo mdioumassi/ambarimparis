@@ -34,6 +34,19 @@ class AmbassadeThemeHooks {
   }
 
   /**
+   * Implements hook_preprocess_eu_cookie_compliance_popup_info().
+   *
+   * Le module pose aria-labelledby sur un div sans rôle, ce qu'ARIA interdit.
+   *
+   * @param array<string, mixed> $variables
+   *   The template variables.
+   */
+  #[Hook('preprocess_eu_cookie_compliance_popup_info')]
+  public function preprocessCookieBanner(array &$variables): void {
+    $variables['attributes']['role'] = 'region';
+  }
+
+  /**
    * Implements hook_preprocess_node().
    *
    * Exposes the site name so node templates can build correct JSON-LD

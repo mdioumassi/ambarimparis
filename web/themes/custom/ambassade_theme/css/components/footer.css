@@ -16,6 +16,11 @@
   color: var(--color-gold-500);
 }
 
+/* Page en cours : sans cela, la couleur "lien actif" reste sombre sur vert. */
+.site-footer ul a.is-active {
+  color: var(--color-accent);
+}
+
 .site-footer__top {
   padding-block: var(--space-7);
 }

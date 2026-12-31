@@ -1,0 +1,73 @@
+/**
+ * @file
+ * Composant : bandeau cookies. Le module est réglé sur "bare CSS" : tout
+ * l'habillage est ici.
+ */
+/* Sur toute la largeur, quelle que soit la longueur du texte. */
+#sliding-popup.sliding-popup-bottom {
+  inset-inline: 0;
+}
+
+.eu-cookie-compliance-banner {
+  padding: var(--space-4);
+  background-color: var(--color-footer);
+  color: var(--color-white);
+  text-align: start;
+}
+
+.eu-cookie-compliance-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: 75rem;
+  margin-inline: auto;
+}
+
+.eu-cookie-compliance-message {
+  flex: 1 1 20rem;
+}
+
+.eu-cookie-compliance-message h2 {
+  margin-block: 0 var(--space-2);
+  color: inherit;
+  font-size: var(--font-size-md);
+}
+
+.eu-cookie-compliance-message p {
+  margin-block: 0 var(--space-2);
+}
+
+.eu-cookie-compliance-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.eu-cookie-compliance-banner button,
+.eu-cookie-withdraw-tab {
+  min-height: var(--tap-target-min);
+  padding-inline: var(--space-4);
+  border: var(--border-width) solid var(--color-white);
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--color-white);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Accepter et refuser ont le même poids visuel (recommandation CNIL). */
+.eu-cookie-compliance-buttons button {
+  background-color: var(--color-white);
+  color: var(--color-footer);
+}
+
+.eu-cookie-compliance-banner button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.eu-cookie-withdraw-tab {
+  background-color: var(--color-footer);
+}
