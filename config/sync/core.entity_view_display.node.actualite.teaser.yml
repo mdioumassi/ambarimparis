@@ -11,6 +11,8 @@ dependencies:
     - field.field.node.actualite.field_type_actualite
     - node.type.actualite
   module:
+    - datetime
+    - text
     - user
 id: node.actualite.teaser
 targetEntityType: node

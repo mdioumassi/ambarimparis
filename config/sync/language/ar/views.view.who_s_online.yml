@@ -9,3 +9,7 @@ display:
           exposed_sorts_label: 'فرز حسب'
           sort_asc_label: تصاعدي
           sort_desc_label: تنازلي
+      filters:
+        access:
+          expose:
+            label: 'Dernier accès'

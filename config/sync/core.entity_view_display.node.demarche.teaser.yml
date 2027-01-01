@@ -14,6 +14,7 @@ dependencies:
     - field.field.node.demarche.field_tarifs
     - node.type.demarche
   module:
+    - text
     - user
 id: node.demarche.teaser
 targetEntityType: node

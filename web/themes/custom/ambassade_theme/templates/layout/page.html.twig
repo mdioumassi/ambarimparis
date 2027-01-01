@@ -32,7 +32,7 @@
       </div>
       <div id="primary-menu-panel" data-nav-panel>
         {{ page.primary_menu }}
-        <a href="/demarches" class="button button--primary site-header__cta">{{ 'Prendre RDV'|t }}</a>
+        <a href="{{ path('entity.webform.canonical', {webform: 'rendez_vous'}) }}" class="button button--primary site-header__cta">{{ 'Prendre RDV'|t }}</a>
       </div>
     </div>
   </header>

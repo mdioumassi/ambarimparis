@@ -16,6 +16,7 @@ dependencies:
     - media_library
     - path
     - text
+    - text_with_summary
 id: node.actualite.default
 targetEntityType: node
 bundle: actualite

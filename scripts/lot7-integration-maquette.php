@@ -101,7 +101,7 @@ if ($hero = lot7_block_content('hero_accueil')) {
 
   $actions = $hero->get('field_actions')->referencedEntities();
   $action_data = [
-    ['Prendre rendez-vous', 'Réservez un créneau au service consulaire', '/demarches'],
+    ['Prendre rendez-vous', 'Réservez un créneau au service consulaire', '/rendez-vous'],
     ['Demander un visa', 'Conditions, pièces à fournir et tarifs', '/demarches'],
     ['Passeport & CNI', 'Renouvellement et première demande', '/demarches'],
   ];

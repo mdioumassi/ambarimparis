@@ -1,0 +1,5 @@
+ambassade_rdv.list:
+  title: 'Rendez-vous'
+  route_name: ambassade_rdv.list
+  base_route: system.admin_content
+  weight: 20

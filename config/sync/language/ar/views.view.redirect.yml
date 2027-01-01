@@ -1,3 +1,4 @@
+label: Rediriger
 display:
   default:
     display_title: الرئيسي
@@ -31,5 +32,29 @@ display:
         redirect_redirect__uri:
           expose:
             label: إلى
+        status_code:
+          expose:
+            label: 'Code du statut'
+          group_info:
+            label: 'Code du statut'
+            group_items:
+              1:
+                title: '300 Choix Multiples'
+              2:
+                title: '301 Redirection Permanente'
+              3:
+                title: '302 Trouvé'
+              4:
+                title: '303 Voir Ailleurs'
+              5:
+                title: '304 Non Modifié'
+              6:
+                title: '305 Utilise un Proxy'
+              7:
+                title: '307 Redirection Temporaire'
+        language:
+          expose:
+            label: 'Langue initiale'
+      title: Rediriger
   page_1:
     display_title: الصفحة

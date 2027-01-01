@@ -121,6 +121,7 @@ components:
       css/components/actualites.css: {  }
       css/components/demarches.css: {  }
       css/components/pages.css: {  }
+      css/components/rendez-vous.css: {  }
       css/components/accordion.css: {  }
       css/components/infos-pratiques.css: {  }
       css/components/footer.css: {  }

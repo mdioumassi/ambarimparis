@@ -1,4 +1,5 @@
 label: 'مكتبة الوسائط'
+description: 'Trouver et gérer des media.'
 display:
   default:
     display_title: الافتراضي
@@ -18,12 +19,28 @@ display:
             offset_label: الإزاحة
       exposed_form:
         options:
+          submit_button: 'Appliquer les filtres'
           reset_button_label: 'إعادة تعيين'
           exposed_sorts_label: 'فرز حسب'
           sort_asc_label: تصاعدي
           sort_desc_label: تنازلي
+      empty:
+        area_text_custom:
+          content: 'Aucun média disponible.'
+      sorts:
+        created:
+          expose:
+            label: "Le plus récent d'abord"
+        name:
+          expose:
+            label: 'Nom (A-Z)'
+        name_1:
+          expose:
+            label: 'Nom (Z-A)'
       filters:
         status:
+          expose:
+            label: 'Statut de publication'
           group_info:
             label: منشور
             group_items:
@@ -34,6 +51,11 @@ display:
         name:
           expose:
             label: الاسم
+        bundle:
+          expose:
+            label: 'Type de média'
+          group_info:
+            label: 'Type de média'
         langcode:
           expose:
             label: اللغة
@@ -46,8 +68,14 @@ display:
         name:
           separator: ', '
         edit_media:
+          alter:
+            text: 'Modifier {{ name }}'
+            alt: 'Modifier {{ name }}'
           text: تحرير
         delete_media:
+          alter:
+            text: 'Supprimer {{ name }}'
+            alt: 'Supprimer {{ name }}'
           text: حذف
   widget:
     display_title: 'عنصر إدخال (ودجت)'
@@ -61,9 +89,12 @@ display:
           expose:
             label: الاسم
       header:
+        display_link_grid:
+          label: Grille
         display_link_table:
           label: جدول
   widget_table:
+    display_title: 'Widget (tableau)'
     display_options:
       fields:
         thumbnail__target_id:
@@ -83,5 +114,7 @@ display:
           expose:
             label: الاسم
       header:
+        display_link_grid:
+          label: Grille
         display_link_table:
           label: جدول

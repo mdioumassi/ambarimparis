@@ -1,4 +1,5 @@
 label: المحتوى
+description: 'Trouver et gérer le contenu.'
 display:
   default:
     display_title: الافتراضي
@@ -24,6 +25,13 @@ display:
           separator: ', '
         operations:
           label: العمليات
+      pager:
+        options:
+          tags:
+            next: 'Suivant ›'
+            previous: '‹ Précédent'
+            first: '« Premier'
+            last: 'Dernier »'
       exposed_form:
         options:
           submit_button: تصفية
@@ -42,6 +50,7 @@ display:
           expose:
             label: الحالة
           group_info:
+            label: 'Statut de publication'
             group_items:
               1:
                 title: منشور

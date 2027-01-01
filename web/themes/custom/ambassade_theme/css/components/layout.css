@@ -37,6 +37,18 @@
   background-color: var(--color-surface);
 }
 
+/* La région Drupal porte la même classe que son enveloppe : une seule marge. */
+.region-quick-access .region-quick-access,
+.region-contact-block .region-contact-block {
+  padding-block: 0;
+}
+
+/* L'accueil n'a pas de contenu principal : pas de bande vide sous le bandeau.
+   Les messages et les onglets d'administration gardent leur place. */
+body.path-frontpage .layout-page__main .region-content {
+  padding-block: 0;
+}
+
 .section-title {
   margin-block-end: var(--space-5);
 }

@@ -1,0 +1,29 @@
+<?php
+
+/**
+ * @file
+ * Installation du module.
+ */
+
+/**
+ * Implements hook_install().
+ */
+function ambassade_rdv_install(): void {
+  _ambassade_rdv_mail_system();
+}
+
+/**
+ * Envoie la convocation en pièce jointe.
+ */
+function ambassade_rdv_update_11001(): void {
+  _ambassade_rdv_mail_system();
+}
+
+/**
+ * Confie les courriels du module à son plugin, qui gère les pièces jointes.
+ */
+function _ambassade_rdv_mail_system(): void {
+  \Drupal::configFactory()->getEditable('system.mail')
+    ->set('interface.ambassade_rdv', 'ambassade_rdv_mail')
+    ->save();
+}

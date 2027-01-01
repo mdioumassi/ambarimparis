@@ -3,6 +3,7 @@ _core:
 interface:
   default: php_mail
   webform: webform_php_mail
+  ambassade_rdv: ambassade_rdv_mail
 mailer_dsn:
   scheme: sendmail
   host: default

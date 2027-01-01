@@ -15,8 +15,10 @@
  */
 
 use Drupal\Component\Serialization\Yaml;
+use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\field\Entity\FieldConfig;
 use Drupal\language\ConfigurableLanguageManagerInterface;
+use Drupal\locale\LocaleJs;
 
 $embassy = 'سفارة الجمهورية الإسلامية الموريتانية في فرنسا';
 $check = '[يُرجى التأكيد]';
@@ -288,10 +290,15 @@ $missing = [];
 $etm = \Drupal::entityTypeManager();
 $types = ['taxonomy_term', 'paragraph', 'block_content', 'menu_link_content', 'node'];
 $text_types = ['string', 'string_long', 'text', 'text_long', 'text_with_summary', 'link'];
+// Les contenus repris de l'ancien site ne sont pas dans le dictionnaire : les
+// traduire ici créerait des versions « arabes » en français.
+$imported = \Drupal::state()->get('import_wordpress', []);
 foreach ($types as $type) {
   $etm->getStorage($type)->resetCache();
   foreach ($etm->getStorage($type)->loadMultiple() as $entity) {
-    if ($entity->language()->getId() !== 'fr' || $entity->hasTranslation('ar')) {
+    if (!$entity instanceof ContentEntityInterface
+      || $entity->language()->getId() !== 'fr' || $entity->hasTranslation('ar')
+      || ($type === 'node' && in_array($entity->id(), $imported))) {
       continue;
     }
     $values = [];
@@ -406,7 +413,7 @@ foreach ($interface as $source => $translation) {
     'customized' => 1,
   ])->save();
 }
-_locale_refresh_translations(['ar']);
+\Drupal::service(LocaleJs::class)->refreshTranslations(['ar']);
 $index = $etm->getStorage('search_api_index')->load(str_replace('search_api_index_', '', $view->get('base_table')));
 $index->reindex();
 $index->indexItems();

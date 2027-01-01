@@ -3,6 +3,7 @@ _core:
 module:
   admin_toolbar: 0
   admin_toolbar_tools: 0
+  ambassade_rdv: 0
   antibot: 0
   big_pipe: 0
   block: 0
@@ -56,6 +57,7 @@ module:
   system: 0
   taxonomy: 0
   text: 0
+  text_with_summary: 0
   token: 0
   toolbar: 0
   update: 0

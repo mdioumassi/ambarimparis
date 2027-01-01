@@ -7,6 +7,7 @@ dependencies:
     - media.type.document
   module:
     - file
+    - path
 id: media.document.default
 targetEntityType: media
 bundle: document
