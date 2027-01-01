@@ -1,0 +1,20 @@
+ambassade_rdv.list:
+  path: '/admin/content/rendez-vous'
+  defaults:
+    _title: 'Rendez-vous'
+    _controller: '\Drupal\ambassade_rdv\Controller\RendezVousController::list'
+  requirements:
+    _permission: 'validate rendez vous'
+
+ambassade_rdv.decision:
+  path: '/admin/content/rendez-vous/{webform_submission}/{statut}'
+  defaults:
+    _title: 'Traiter la demande'
+    _form: '\Drupal\ambassade_rdv\Form\DecisionForm'
+  requirements:
+    _permission: 'validate rendez vous'
+    statut: 'confirme|refuse'
+  options:
+    parameters:
+      webform_submission:
+        type: 'entity:webform_submission'

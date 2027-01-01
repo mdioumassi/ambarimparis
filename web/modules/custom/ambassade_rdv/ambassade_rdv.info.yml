@@ -1,0 +1,7 @@
+name: 'Ambassade : rendez-vous'
+description: 'Validation des demandes de rendez-vous dans le back-office.'
+type: module
+package: Ambassade
+core_version_requirement: ^11
+dependencies:
+  - webform:webform

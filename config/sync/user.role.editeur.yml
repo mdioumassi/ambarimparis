@@ -7,6 +7,7 @@ dependencies:
     - filter.format.full_html
     - workflows.workflow.editorial
   module:
+    - ambassade_rdv
     - content_moderation
     - file
     - filter
@@ -39,6 +40,7 @@ permissions:
   - 'use editorial transition submit_for_review'
   - 'use text format basic_html'
   - 'use text format full_html'
+  - 'validate rendez vous'
   - 'view all revisions'
   - 'view any unpublished content'
   - 'view media'

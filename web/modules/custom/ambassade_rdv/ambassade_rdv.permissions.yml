@@ -1,0 +1,4 @@
+validate rendez vous:
+  title: 'Valider les demandes de rendez-vous'
+  description: 'Voir les demandes, les confirmer ou les refuser. Donne accès aux coordonnées des demandeurs.'
+  restrict access: true

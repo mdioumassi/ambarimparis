@@ -288,10 +288,14 @@ $missing = [];
 $etm = \Drupal::entityTypeManager();
 $types = ['taxonomy_term', 'paragraph', 'block_content', 'menu_link_content', 'node'];
 $text_types = ['string', 'string_long', 'text', 'text_long', 'text_with_summary', 'link'];
+// Les contenus repris de l'ancien site ne sont pas dans le dictionnaire : les
+// traduire ici créerait des versions « arabes » en français.
+$imported = \Drupal::state()->get('import_wordpress', []);
 foreach ($types as $type) {
   $etm->getStorage($type)->resetCache();
   foreach ($etm->getStorage($type)->loadMultiple() as $entity) {
-    if ($entity->language()->getId() !== 'fr' || $entity->hasTranslation('ar')) {
+    if ($entity->language()->getId() !== 'fr' || $entity->hasTranslation('ar')
+      || ($type === 'node' && in_array($entity->id(), $imported))) {
       continue;
     }
     $values = [];
@@ -372,6 +376,35 @@ foreach ($names as $name) {
   $override->get() ? $override->save() : $override->delete();
 }
 // Les libellés du formulaire sont stockés dans une chaîne YAML.
+// Demande de rendez-vous (créée par scripts/setup-rendez-vous.php).
+$language_manager->getLanguageConfigOverride('ar', 'webform.webform.rendez_vous')
+  ->set('title', 'حجز موعد')
+  ->set('elements', Yaml::encode([
+    'presentation' => [
+      '#markup' => "<p>أرسلوا طلبكم، وستؤكد السفارة الموعد بالبريد الإلكتروني أو بالهاتف. لا يعتبر الموعد محجوزا ما لم يتم تأكيده.</p><ul><li>جواز السفر وبطاقة التعريف: الاثنين والثلاثاء والخميس من 9:30 إلى 14:00.</li><li>التقييد: الأربعاء والخميس من 9:30 إلى 14:00.</li><li>وثائق الحالة المدنية: بدون موعد، الجمعة من 9:30 إلى 13:00.</li><li>التأشيرة: تطلب عبر الإنترنت على <a href=\"http://anrpts.gov.mr/fr\">anrpts.gov.mr</a> بدون موعد.</li></ul><p>القسم القنصلي: 89 rue du Cherche-Midi, 75006 Paris. الهاتف: \u{2066}+33 1 45 04 88 54\u{2069}.</p>",
+    ],
+    'motif' => [
+      '#title' => 'سبب الموعد',
+      '#options' => [
+        'passeport' => 'جواز السفر',
+        'cni' => 'بطاقة التعريف الوطنية',
+        'enrolement' => 'التقييد في سجل السكان',
+      ],
+    ],
+    'date_titres' => ['#title' => 'التاريخ المطلوب'],
+    'date_enrolement' => ['#title' => 'التاريخ المطلوب'],
+    'heure' => ['#title' => 'الساعة المطلوبة'],
+    'nom' => ['#title' => 'الاسم الكامل'],
+    'email' => ['#title' => 'البريد الإلكتروني'],
+    'telephone' => ['#title' => 'الهاتف'],
+    'consentement' => ['#title' => 'أوافق على استخدام هذه المعلومات لمعالجة طلب الموعد. تحذف بعد 120 يوما.'],
+    'actions' => ['#submit__label' => 'إرسال الطلب'],
+  ]))
+  ->set('settings', [
+    'confirmation_title' => 'تم إرسال الطلب',
+    'confirmation_message' => 'تم إرسال طلبكم. لا يعتبر موعدا ما لم تؤكده السفارة.',
+  ])
+  ->save();
 $language_manager->getLanguageConfigOverride('ar', 'webform.webform.contact')
   ->set('elements', Yaml::encode([
     'nom' => ['#title' => 'الاسم الكامل'],

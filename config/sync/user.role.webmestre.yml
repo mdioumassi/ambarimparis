@@ -5,6 +5,7 @@ dependencies:
   config:
     - workflows.workflow.editorial
   module:
+    - ambassade_rdv
     - block
     - content_moderation
     - content_translation
@@ -50,3 +51,4 @@ permissions:
   - 'use editorial transition create_new_draft'
   - 'use editorial transition publish'
   - 'use editorial transition submit_for_review'
+  - 'validate rendez vous'

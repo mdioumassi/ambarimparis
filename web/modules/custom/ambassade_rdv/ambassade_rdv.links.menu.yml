@@ -1,0 +1,5 @@
+ambassade_rdv.list:
+  title: 'Rendez-vous'
+  description: 'Valider les demandes de rendez-vous.'
+  route_name: ambassade_rdv.list
+  parent: system.admin_content
