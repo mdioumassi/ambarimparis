@@ -1,19 +1,25 @@
 title: 'حجز موعد'
 elements: |
+  page_motif:
+    '#title': السبب
   presentation:
-    '#markup': '<p>أرسلوا طلبكم، وستؤكد السفارة الموعد بالبريد الإلكتروني أو بالهاتف. لا يعتبر الموعد محجوزا ما لم يتم تأكيده.</p><ul><li>جواز السفر وبطاقة التعريف: الاثنين والثلاثاء والخميس من 9:30 إلى 14:00.</li><li>التقييد: الأربعاء والخميس من 9:30 إلى 14:00.</li><li>وثائق الحالة المدنية: بدون موعد، الجمعة من 9:30 إلى 13:00.</li><li>التأشيرة: تطلب عبر الإنترنت على <a href="http://anrpts.gov.mr/fr">anrpts.gov.mr</a> بدون موعد.</li></ul><p>القسم القنصلي: 89 rue du Cherche-Midi, 75006 Paris. الهاتف: ⁦+33 1 45 04 88 54⁩.</p>'
+    '#markup': '<p>اختاروا موعدا متاحا: أكدوه عبر الرابط المرسل إلى بريدكم خلال 10 دقائق.</p><ul><li>جواز السفر وبطاقة التعريف: الاثنين والثلاثاء والخميس من 9:30 إلى 14:00.</li><li>التقييد: الأربعاء والخميس من 9:30 إلى 14:00.</li><li>وثائق الحالة المدنية: بدون موعد، الجمعة من 9:30 إلى 13:00.</li><li>التأشيرة: تطلب عبر الإنترنت على <a href="http://anrpts.gov.mr/fr">anrpts.gov.mr</a> بدون موعد.</li></ul><p>القسم القنصلي: 89 rue du Cherche-Midi, 75006 Paris. الهاتف: ⁦+33 1 45 04 88 54⁩.</p>'
   motif:
     '#title': 'سبب الموعد'
     '#options':
       passeport: 'جواز السفر'
       cni: 'بطاقة التعريف الوطنية'
       enrolement: 'التقييد في سجل السكان'
-  date_titres:
-    '#title': 'التاريخ المطلوب'
-  date_enrolement:
-    '#title': 'التاريخ المطلوب'
+  page_jour:
+    '#title': التاريخ
+  jour:
+    '#title': 'التواريخ المتاحة'
+  page_heure:
+    '#title': الساعة
   heure:
-    '#title': 'الساعة المطلوبة'
+    '#title': 'الساعات المتاحة'
+  page_coordonnees:
+    '#title': معلوماتكم
   nom:
     '#title': 'الاسم الكامل'
   email:
@@ -23,7 +29,9 @@ elements: |
   consentement:
     '#title': 'أوافق على استخدام هذه المعلومات لمعالجة طلب الموعد. تحذف بعد 120 يوما.'
   actions:
-    '#submit__label': 'إرسال الطلب'
+    '#submit__label': 'حجز هذا الموعد'
+    '#wizard_next__label': التالي
+    '#wizard_prev__label': السابق
 settings:
-  confirmation_title: 'تم إرسال الطلب'
-  confirmation_message: 'تم إرسال طلبكم. لا يعتبر موعدا ما لم تؤكده السفارة.'
+  confirmation_title: 'أكدوا موعدكم'
+  confirmation_message: '<div class="rdv-confirmation"><p class="rdv-confirmation__delai">أكدوا موعدكم خلال <strong>10 دقائق</strong>، وإلا سيتم إلغاؤه.</p><ol><li><strong>افتحوا الرسالة</strong> التي أرسلناها إليكم للتو.</li><li><strong>انقروا على الرابط</strong> ثم على «تأكيد موعدي».</li><li><strong>استلموا استدعاءكم</strong> بصيغة PDF.</li></ol><p class="rdv-confirmation__aide">لم تصلكم الرسالة؟ تحققوا من البريد غير المرغوب فيه.</p></div>'

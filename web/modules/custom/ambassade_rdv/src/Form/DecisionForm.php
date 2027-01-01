@@ -2,6 +2,7 @@
 
 namespace Drupal\ambassade_rdv\Form;
 
+use Drupal\ambassade_rdv\Creneaux;
 use Drupal\ambassade_rdv\RendezVous;
 use Drupal\Core\Form\ConfirmFormBase;
 use Drupal\Core\Form\FormStateInterface;
@@ -120,6 +121,19 @@ final class DecisionForm extends ConfirmFormBase {
     // est rechargée ; l'enregistrer les effacerait.
     if (empty($this->submission->getElementData('email'))) {
       $this->messenger()->addError($this->t("La demande n'a pas pu être lue. Rien n'a été modifié, veuillez réessayer."));
+      $form_state->setRedirectUrl($this->getCancelUrl());
+      return;
+    }
+    if (in_array(RendezVous::values($this->submission)['statut'], ['a_confirmer', 'expire'], TRUE)) {
+      $this->messenger()->addError($this->t("Le demandeur n'a pas validé cette demande. Elle n'a pas été modifiée."));
+      $form_state->setRedirectUrl($this->getCancelUrl());
+      return;
+    }
+    // Reprendre une demande refusée suppose que son créneau soit encore libre.
+    $slot = $this->submission->getElementData('jour') . ' ' . $this->submission->getElementData('heure');
+    if ($this->statut === 'confirme' && $this->submission->getElementData('statut') === 'refuse'
+      && (Creneaux::reserves()[$slot] ?? 0) >= Creneaux::PLACES) {
+      $this->messenger()->addError($this->t("Ce créneau a été réservé entre-temps. La demande n'a pas été modifiée."));
       $form_state->setRedirectUrl($this->getCancelUrl());
       return;
     }

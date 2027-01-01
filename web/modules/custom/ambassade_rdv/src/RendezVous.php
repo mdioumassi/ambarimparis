@@ -13,29 +13,51 @@ final class RendezVous {
     'en_attente' => 'En attente',
     'confirme' => 'Confirmé',
     'refuse' => 'Refusé',
+    'a_confirmer' => 'À valider par le demandeur',
+    'expire' => 'Annulé (non validé)',
   ];
+
+  /**
+   * Secondes laissées au demandeur pour valider sa demande par courriel.
+   */
+  public const DELAI = 600;
+
+  /**
+   * Statut effectif : une demande non validée à temps est annulée.
+   *
+   * L'annulation est déduite à la lecture : le créneau se libère à la minute
+   * près, sans attendre le cron.
+   */
+  public static function statut(?string $statut, int $completed): string {
+    $statut = $statut ?: 'en_attente';
+    if ($statut === 'a_confirmer' && $completed + self::DELAI < \Drupal::time()->getCurrentTime()) {
+      return 'expire';
+    }
+    return $statut;
+  }
 
   /**
    * Valeurs lisibles d'une demande.
    *
    * @return array<string, string>
-   *   Motif, date, heure, coordonnées et statut.
+   *   Référence, motif, date, heure, coordonnées et statut.
    */
   public static function values(WebformSubmissionInterface $submission): array {
-    $data = $submission->getData() + ['statut' => 'en_attente'];
+    $data = $submission->getData();
     $motif = $submission->getWebform()->getElement('motif')['#options'][$data['motif'] ?? ''] ?? '';
-    // Le formulaire a un champ date par planning : un seul est rempli.
-    $date = ($data['date_titres'] ?? '') ?: ($data['date_enrolement'] ?? '');
+    $date = $data['jour'] ?? '';
 
     return [
+      'reference' => 'RDV-' . $submission->id() . '-' . strtoupper(substr(hash('sha256', (string) $submission->getToken()), 0, 6)),
       'motif' => (string) $motif,
+      'motif_cle' => $data['motif'] ?? '',
       'date' => $date ? date('d/m/Y', strtotime($date)) : '',
       'tri' => $date . ' ' . ($data['heure'] ?? ''),
       'heure' => $data['heure'] ?? '',
       'nom' => $data['nom'] ?? '',
       'email' => $data['email'] ?? '',
       'telephone' => $data['telephone'] ?? '',
-      'statut' => $data['statut'] ?: 'en_attente',
+      'statut' => self::statut($data['statut'] ?? NULL, (int) $submission->getCompletedTime()),
     ];
   }
 

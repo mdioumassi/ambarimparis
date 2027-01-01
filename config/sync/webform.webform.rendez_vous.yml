@@ -13,105 +13,83 @@ title: 'Prendre rendez-vous'
 description: 'Demande de rendez-vous à la section consulaire.'
 categories: {  }
 elements: |
-  presentation:
-    '#type': webform_markup
-    '#markup': "<p>Envoyez votre demande : l'Ambassade vous confirme le rendez-vous par courriel ou par téléphone. Le créneau n'est pas réservé tant qu'il n'est pas confirmé.</p><ul><li>Passeport et carte d'identité : lundi, mardi et jeudi, de 9h30 à 14h.</li><li>Enrôlement : mercredi et jeudi, de 9h30 à 14h.</li><li>Actes d'état civil : sans rendez-vous, le vendredi de 9h30 à 13h.</li><li>Visa : demande en ligne sur <a href=\"http://anrpts.gov.mr/fr\">anrpts.gov.mr</a>, sans rendez-vous.</li></ul><p>Section consulaire : 89 rue du Cherche-Midi, 75006 Paris. Téléphone : +33 1 45 04 88 54.</p>"
-  motif:
-    '#type': radios
-    '#title': 'Motif du rendez-vous'
-    '#required': true
-    '#prepopulate': true
-    '#options':
-      passeport: Passeport
-      cni: "Carte nationale d'identité"
-      enrolement: Enrôlement
-  date_titres:
-    '#type': date
-    '#title': 'Date souhaitée'
-    '#date_days':
-      - '1'
-      - '2'
-      - '4'
-    '#date_date_min': tomorrow
-    '#date_date_max': '+3 months'
-    '#states':
-      visible:
-        -
-          ':input[name="motif"]':
-            value: passeport
-        - or
-        -
-          ':input[name="motif"]':
-            value: cni
-      required:
-        -
-          ':input[name="motif"]':
-            value: passeport
-        - or
-        -
-          ':input[name="motif"]':
-            value: cni
-  date_enrolement:
-    '#type': date
-    '#title': 'Date souhaitée'
-    '#date_days':
-      - '3'
-      - '4'
-    '#date_date_min': tomorrow
-    '#date_date_max': '+3 months'
-    '#states':
-      visible:
-        ':input[name="motif"]':
-          value: enrolement
-      required:
-        ':input[name="motif"]':
-          value: enrolement
-  heure:
-    '#type': select
-    '#title': 'Heure souhaitée'
-    '#required': true
-    '#options':
-      '09:30': '09:30'
-      '10:00': '10:00'
-      '10:30': '10:30'
-      '11:00': '11:00'
-      '11:30': '11:30'
-      '12:00': '12:00'
-      '12:30': '12:30'
-      '13:00': '13:00'
-      '13:30': '13:30'
-  nom:
-    '#type': textfield
-    '#title': 'Nom complet'
-    '#required': true
-  email:
-    '#type': email
-    '#title': 'Adresse e-mail'
-    '#required': true
-  telephone:
-    '#type': tel
-    '#title': Téléphone
-    '#required': true
-  consentement:
-    '#type': checkbox
-    '#title': "J'accepte que ces informations soient utilisées pour traiter ma demande de rendez-vous. Elles sont supprimées après 120 jours."
-    '#required': true
-  statut:
-    '#type': select
-    '#title': Statut
-    '#options':
-      en_attente: 'En attente'
-      confirme: Confirmé
-      refuse: Refusé
-    '#default_value': en_attente
-    '#private': true
-  message_ambassade:
-    '#type': textarea
-    '#title': "Message de l'Ambassade"
-    '#private': true
+  page_motif:
+    '#type': webform_wizard_page
+    '#title': Motif
+    presentation:
+      '#type': webform_markup
+      '#markup': "<p>Choisissez un créneau libre : il vous est réservé, confirmez-le par le lien reçu par courriel dans les 10 minutes.</p><ul><li>Passeport et carte d'identité : lundi, mardi et jeudi, de 9h30 à 14h.</li><li>Enrôlement : mercredi et jeudi, de 9h30 à 14h.</li><li>Actes d'état civil : sans rendez-vous, le vendredi de 9h30 à 13h.</li><li>Visa : demande en ligne sur <a href=\"http://anrpts.gov.mr/fr\">anrpts.gov.mr</a>, sans rendez-vous.</li></ul><p>Section consulaire : 89 rue du Cherche-Midi, 75006 Paris. Téléphone : +33 1 45 04 88 54.</p>"
+    motif:
+      '#type': radios
+      '#title': 'Motif du rendez-vous'
+      '#required': true
+      '#prepopulate': true
+      '#options':
+        passeport: Passeport
+        cni: "Carte nationale d'identité"
+        enrolement: Enrôlement
+  page_jour:
+    '#type': webform_wizard_page
+    '#title': Date
+    jour:
+      '#type': radios
+      '#title': 'Dates disponibles'
+      '#required': true
+      '#options':
+        '-': '-'
+      '#wrapper_attributes':
+        class:
+          - rdv-choix
+  page_heure:
+    '#type': webform_wizard_page
+    '#title': Heure
+    heure:
+      '#type': radios
+      '#title': 'Heures disponibles'
+      '#required': true
+      '#options':
+        '-': '-'
+      '#wrapper_attributes':
+        class:
+          - rdv-choix
+  page_coordonnees:
+    '#type': webform_wizard_page
+    '#title': Coordonnées
+    nom:
+      '#type': textfield
+      '#title': 'Nom complet'
+      '#required': true
+    email:
+      '#type': email
+      '#title': 'Adresse e-mail'
+      '#required': true
+    telephone:
+      '#type': tel
+      '#title': Téléphone
+      '#required': true
+    consentement:
+      '#type': checkbox
+      '#title': "J'accepte que ces informations soient utilisées pour traiter ma demande de rendez-vous. Elles sont supprimées après 120 jours."
+      '#required': true
+    statut:
+      '#type': select
+      '#title': Statut
+      '#options':
+        en_attente: 'En attente'
+        confirme: Confirmé
+        refuse: Refusé
+        a_confirmer: 'À valider par le demandeur'
+      '#default_value': en_attente
+      '#private': true
+    message_ambassade:
+      '#type': textarea
+      '#title': "Message de l'Ambassade"
+      '#private': true
   actions:
     '#type': webform_actions
-    '#submit__label': 'Envoyer la demande'
+    '#submit__label': 'Réserver ce créneau'
+    '#wizard_next__label': Suivant
+    '#wizard_prev__label': Précédent
 css: ''
 javascript: ''
 settings:
@@ -219,8 +197,8 @@ settings:
   draft_pending_multiple_message: ''
   confirmation_type: page
   confirmation_url: ''
-  confirmation_title: 'Demande envoyée'
-  confirmation_message: "Votre demande a été transmise. Elle ne vaut pas rendez-vous tant que l'Ambassade ne l'a pas confirmée."
+  confirmation_title: 'Validez votre rendez-vous'
+  confirmation_message: '<div class="rdv-confirmation"><p class="rdv-confirmation__delai">Validez-le dans les <strong>10 minutes</strong>, sinon il sera annulé.</p><ol><li><strong>Ouvrez l’e-mail</strong> que nous venons de vous envoyer.</li><li><strong>Suivez son lien</strong>, puis choisissez « Valider mon rendez-vous ».</li><li><strong>Recevez votre convocation</strong> en PDF.</li></ol><p class="rdv-confirmation__aide">Rien reçu ? Regardez dans vos courriers indésirables.</p></div>'
   confirmation_attributes: {  }
   confirmation_back: true
   confirmation_back_label: ''
@@ -300,9 +278,9 @@ handlers:
   demande:
     id: email
     handler_id: demande
-    label: "Demande envoyée à l'Ambassade"
-    notes: ''
-    status: true
+    label: "Rendez-vous signalé à l'Ambassade"
+    notes: 'Envoyé une fois le rendez-vous confirmé. Texte et mise en page : src/Courriel.php du module ambassade_rdv.'
+    status: false
     conditions: {  }
     weight: 0
     settings:
@@ -321,8 +299,8 @@ handlers:
       return_path: ''
       sender_mail: ''
       sender_name: ''
-      subject: 'Demande de rendez-vous : [webform_submission:values:motif]'
-      body: '<p>[webform_submission:values]</p><p>À valider : <a href="[site:url]admin/content/rendez-vous">[site:url]admin/content/rendez-vous</a></p>'
+      subject: 'Nouveau rendez-vous : [webform_submission:values:motif]'
+      body: '<p>Texte composé par le module ambassade_rdv.</p>'
       excluded_elements: {  }
       ignore_access: false
       exclude_empty: true
@@ -339,7 +317,7 @@ handlers:
     id: email
     handler_id: accuse
     label: 'Accusé de réception'
-    notes: ''
+    notes: 'Texte et mise en page : src/Hook/MailHooks.php du module ambassade_rdv.'
     status: true
     conditions: {  }
     weight: 0
@@ -359,8 +337,8 @@ handlers:
       return_path: ''
       sender_mail: ''
       sender_name: ''
-      subject: 'Votre demande de rendez-vous'
-      body: "<p>Votre demande de rendez-vous a bien été reçue. Elle ne vaut pas rendez-vous tant que l'Ambassade ne l'a pas confirmée.</p>"
+      subject: 'Validez votre rendez-vous sous 10 minutes / أكدوا موعدكم خلال 10 دقائق'
+      body: '<p>Texte composé par le module ambassade_rdv.</p>'
       excluded_elements: {  }
       ignore_access: false
       exclude_empty: true

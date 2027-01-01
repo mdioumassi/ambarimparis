@@ -1,0 +1,470 @@
+/**
+ * Prise de rendez-vous (/rendez-vous) : une colonne, quatre étapes.
+ */
+
+.region-content:has(.webform-submission-rendez-vous-form) {
+  max-inline-size: 48rem;
+  margin-inline: auto;
+  padding-block: var(--space-7);
+}
+
+.region-content:has(.webform-submission-rendez-vous-form) .page-title {
+  margin-block: 0 var(--space-5);
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-tight);
+  letter-spacing: -0.01em;
+}
+
+.webform-submission-rendez-vous-form {
+  gap: var(--space-6);
+}
+
+/* --- Étapes : un segment par étape ------------------------------------- */
+.webform-submission-rendez-vous-form .webform-progress-tracker {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+}
+
+.webform-submission-rendez-vous-form .progress-step {
+  display: block;
+  flex: 1;
+  min-inline-size: 0;
+  padding-block-start: var(--space-2);
+  border-block-start: 3px solid var(--color-border);
+  text-align: start;
+}
+
+.webform-submission-rendez-vous-form .progress-step.is-active,
+.webform-submission-rendez-vous-form .progress-step.is-complete {
+  border-color: var(--color-primary);
+}
+
+.webform-submission-rendez-vous-form .progress-marker,
+.webform-submission-rendez-vous-form .progress-step::after {
+  display: none;
+}
+
+.webform-submission-rendez-vous-form .progress-text {
+  display: block;
+  padding: 0;
+}
+
+.webform-submission-rendez-vous-form .progress-title {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-normal);
+}
+
+.webform-submission-rendez-vous-form .is-active .progress-title {
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+}
+
+@media (max-width: 599px) {
+  /* Sur petit écran, seul le nom de l'étape en cours reste affiché. */
+  .webform-submission-rendez-vous-form .progress-step:not(.is-active) .progress-text {
+    visibility: hidden;
+  }
+
+  .webform-submission-rendez-vous-form .progress-step.is-active .progress-text {
+    white-space: nowrap;
+  }
+}
+
+/* --- Informations pratiques -------------------------------------------- */
+.webform-submission-rendez-vous-form .form-item-presentation > p:first-child {
+  margin-block: 0 var(--space-4);
+  font-size: var(--font-size-md);
+}
+
+.webform-submission-rendez-vous-form .form-item-presentation ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.webform-submission-rendez-vous-form .form-item-presentation li {
+  padding-block: var(--space-3);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.webform-submission-rendez-vous-form .form-item-presentation > p:last-child {
+  margin-block: 0 var(--space-6);
+  padding-block-start: var(--space-3);
+  border-block-start: var(--border-width) solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* --- Choix (motif, date, heure) ---------------------------------------- */
+.webform-submission-rendez-vous-form fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.webform-submission-rendez-vous-form .fieldset-legend {
+  display: block;
+  margin-block-end: var(--space-3);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.webform-submission-rendez-vous-form .fieldset-wrapper {
+  margin: 0;
+}
+
+.webform-submission-rendez-vous-form .form-radios {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.webform-submission-rendez-vous-form .form-type-radio {
+  position: relative;
+  gap: var(--space-3);
+  padding-inline: var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-background);
+}
+
+.webform-submission-rendez-vous-form .form-type-radio:hover {
+  border-color: var(--color-primary);
+}
+
+.webform-submission-rendez-vous-form .form-type-radio input {
+  accent-color: var(--color-primary);
+}
+
+.webform-submission-rendez-vous-form .form-type-radio label {
+  flex: 1;
+  margin: 0;
+  padding-block: var(--space-3);
+  font-size: var(--font-size-base);
+  cursor: pointer;
+}
+
+.webform-submission-rendez-vous-form .form-type-radio:has(:checked) {
+  border-color: var(--color-primary);
+  background-color: var(--color-green-50);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+/* Dates et heures : la case entière est le bouton. */
+.webform-submission-rendez-vous-form .rdv-choix .form-radios {
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+}
+
+.webform-submission-rendez-vous-form .rdv-choix .form-type-radio {
+  justify-content: center;
+  padding: 0;
+  text-align: center;
+}
+
+.webform-submission-rendez-vous-form .rdv-choix input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.webform-submission-rendez-vous-form .rdv-choix label {
+  padding-inline: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.webform-submission-rendez-vous-form .rdv-choix .form-type-radio:has(:checked) {
+  background-color: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.webform-submission-rendez-vous-form .form-type-radio:has(:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.rdv-date__jour,
+.rdv-date__numero,
+.rdv-date__mois {
+  display: block;
+  line-height: var(--line-height-tight);
+}
+
+.rdv-date__jour,
+.rdv-date__mois {
+  font-size: var(--font-size-sm);
+}
+
+.rdv-date__numero {
+  margin-block: var(--space-1);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+/* --- Coordonnées et actions -------------------------------------------- */
+.webform-submission-rendez-vous-form [data-webform-key='page_coordonnees'] {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.webform-submission-rendez-vous-form input[type='text'],
+.webform-submission-rendez-vous-form input[type='email'],
+.webform-submission-rendez-vous-form input[type='tel'] {
+  inline-size: 100%;
+  max-inline-size: none;
+  min-block-size: 3rem;
+}
+
+.webform-submission-rendez-vous-form .form-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block-start: var(--space-4);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.webform-submission-rendez-vous-form .form-actions .button {
+  min-block-size: var(--tap-target-min);
+  margin: 0;
+  padding-inline: var(--space-6);
+  border-radius: var(--radius-pill);
+}
+
+/* « Suivant » et « Réserver » restent du côté de la fin, même seuls. */
+.webform-submission-rendez-vous-form .webform-button--next,
+.webform-submission-rendez-vous-form .webform-button--submit {
+  margin-inline-start: auto;
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.webform-submission-rendez-vous-form .webform-button--next:hover,
+.webform-submission-rendez-vous-form .webform-button--submit:hover {
+  background-color: var(--color-primary-hover);
+}
+
+/* --- Confirmation (/rendez-vous/confirmation) : ce qu'il reste à faire -- */
+.region-content:has(.rdv-confirmation) {
+  max-inline-size: 38rem;
+  margin-inline: auto;
+  padding-block: var(--space-4) var(--space-8);
+}
+
+/* La demande n'est pas encore « terminée » : pas de barre d'étapes. */
+.region-content:has(.rdv-confirmation) .webform-progress-tracker {
+  display: none;
+}
+
+.region-content:has(.rdv-confirmation) .page-title {
+  margin-block: 0 var(--space-3);
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-tight);
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+/* Enveloppe : c'est dans la messagerie que tout se joue. */
+.region-content:has(.rdv-confirmation) .page-title::before {
+  display: block;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  margin: 0 auto var(--space-5);
+  border-radius: 50%;
+  background: var(--color-green-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300643c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3.5 7 8.5 6 8.5-6'/%3E%3C/svg%3E") center / 2.25rem no-repeat;
+  content: '';
+}
+
+.rdv-confirmation__delai {
+  margin-block: 0 var(--space-7);
+  font-size: var(--font-size-md);
+  text-align: center;
+}
+
+.rdv-confirmation ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+}
+
+.rdv-confirmation li {
+  position: relative;
+  min-block-size: 2.25rem;
+  padding-block-end: var(--space-5);
+  padding-inline-start: 3.5rem;
+  counter-increment: etape;
+}
+
+.rdv-confirmation li::before {
+  position: absolute;
+  inset-block-start: -0.25rem;
+  inset-inline-start: 0;
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+  content: counter(etape);
+}
+
+/* Le trait relie les trois gestes, dans l'ordre. */
+.rdv-confirmation li:not(:last-child)::after {
+  position: absolute;
+  inset-block: 2rem 0.25rem;
+  inset-inline-start: calc(1.125rem - 1px);
+  border-inline-start: 2px solid var(--color-border);
+  content: '';
+}
+
+.rdv-confirmation__aide {
+  margin-block: var(--space-2) 0;
+  padding-block-start: var(--space-4);
+  border-block-start: var(--border-width) solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.region-content:has(.rdv-confirmation) .webform-confirmation__back {
+  margin-block-start: var(--space-5);
+  text-align: center;
+}
+
+.region-content:has(.rdv-confirmation) .webform-confirmation__back a {
+  display: inline-block;
+  padding: var(--space-3) var(--space-6);
+  border: var(--border-width) solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.region-content:has(.rdv-confirmation) .webform-confirmation__back a:hover {
+  background-color: var(--color-green-50);
+}
+
+/* --- Validation par courriel (/rendez-vous/valider) -------------------- */
+.region-content:has(.rdv-validation) {
+  max-inline-size: 30rem;
+  margin-inline: auto;
+  padding-block: var(--space-4) var(--space-8);
+  text-align: center;
+}
+
+.region-content:has(.rdv-validation) .page-title {
+  margin-block: 0 var(--space-5);
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-tight);
+  letter-spacing: -0.01em;
+}
+
+/* Un sceau dit l'état d'un coup d'œil, le titre le dit en mots. */
+.region-content:has(.rdv-validation) .page-title::before {
+  display: block;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  margin: 0 auto var(--space-5);
+  border-radius: 50%;
+  background: var(--color-green-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300643c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center / 2.25rem no-repeat;
+  content: '';
+}
+
+.region-content:has(.rdv-validation--confirme, .rdv-validation--en-attente) .page-title::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300643c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
+
+.region-content:has(.rdv-validation--expire, .rdv-validation--refuse) .page-title::before {
+  background-color: var(--color-background);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235c6661' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E");
+  box-shadow: inset 0 0 0 2px var(--color-border);
+}
+
+.rdv-billet {
+  display: flex;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  text-align: start;
+}
+
+.rdv-billet__date {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-inline-size: 7.5rem;
+  padding: var(--space-4);
+  border-inline-end: 2px dashed var(--color-border);
+  background-color: var(--color-green-50);
+  text-align: center;
+}
+
+.rdv-billet__infos {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+}
+
+.rdv-billet__heure {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--line-height-tight);
+}
+
+.rdv-billet__reference {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* Un créneau perdu ne doit pas ressembler à un créneau réservé. */
+.rdv-validation--expire .rdv-billet,
+.rdv-validation--refuse .rdv-billet {
+  color: var(--color-text-muted);
+}
+
+.rdv-validation--expire .rdv-billet__date,
+.rdv-validation--refuse .rdv-billet__date {
+  background-color: transparent;
+}
+
+.rdv-validation--expire .rdv-billet__heure,
+.rdv-validation--refuse .rdv-billet__heure {
+  text-decoration: line-through;
+}
+
+.rdv-validation__texte {
+  margin-block: var(--space-5);
+}
+
+.rdv-validation .form-actions {
+  margin: 0;
+}
+
+.rdv-validation .form-actions .button,
+.rdv-validation__retour {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 3rem;
+  margin: 0;
+  padding: var(--space-3) var(--space-6);
+  border: var(--border-width) solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  color: var(--color-primary-contrast);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.rdv-validation .form-actions .button:hover,
+.rdv-validation__retour:hover {
+  background-color: var(--color-primary-hover);
+  color: var(--color-primary-contrast);
+}

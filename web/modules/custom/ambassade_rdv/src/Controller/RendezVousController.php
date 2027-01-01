@@ -30,7 +30,11 @@ class RendezVousController extends ControllerBase {
     $rows = [];
     foreach ($requests as $id => $request) {
       $links = [];
-      foreach (['confirme' => 'Confirmer', 'refuse' => 'Refuser'] as $statut => $label) {
+      // Rien à décider tant que le demandeur n'a pas validé sa demande.
+      $actions = in_array($request['statut'], ['a_confirmer', 'expire'], TRUE)
+        ? []
+        : ['confirme' => 'Confirmer', 'refuse' => 'Refuser'];
+      foreach ($actions as $statut => $label) {
         if ($request['statut'] !== $statut) {
           $links[$statut] = [
             'title' => $label,
