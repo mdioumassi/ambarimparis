@@ -1,10 +1,13 @@
 _core:
   default_config_hash: 7gBp0jAQ8dofI6685XzhrPuPEqSldmqVqkp9dSp5ed8
+langcode: fr
 form_ids:
   - 'comment_*'
   - user_pass
   - user_register_form
   - 'contact_message_*'
-  - 'webform_submission_webform_*'
+  - 'webform_submission_*_add_form'
   - 'webform_submission_*'
 show_form_ids: false
+page_message: 'The Antibot form protection system has detected bot-like behavior and blocked your form submission. This protection is in place to attempt to prevent automated submissions made on forms by bots. Please return to the page that you came from and try to submit again. Also, make sure you have JavaScript enabled on your browser before attempting to submit the form again.'
+error_message: 'Submission failed. Please reload the page, ensure JavaScript is enabled and try again.'

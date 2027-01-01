@@ -1,3 +1,4 @@
+label: 'Soumissions de webform'
 display:
   default:
     display_title: الرئيسي
@@ -14,6 +15,8 @@ display:
           tags:
             previous: ‹‹
             next: ››
+            first: '« Premier'
+            last: 'Dernier »'
           expose:
             items_per_page_label: 'العناصر لكل صفحة'
             items_per_page_options_all_label: '- الكل -'
@@ -34,10 +37,14 @@ display:
         view_webform_submission:
           label: العمليات
           text: عرض
+      header:
+        result:
+          content: 'Affichage de @start à @end sur @total'
       arguments:
         in_draft:
           exception:
             title: الكل
+      title: 'Soumissions de webform'
   embed_administer:
     display_options:
       fields:
@@ -67,6 +74,9 @@ display:
         operations:
           label: العمليات
       filters:
+        in_draft:
+          expose:
+            label: 'Est un brouillon'
         sticky:
           expose:
             label: مثبت
@@ -104,7 +114,11 @@ display:
           text: عرض
         edit_webform_submission:
           label: العمليات
+          text: modifier
       filters:
+        in_draft:
+          expose:
+            label: 'Est un brouillon'
         sticky:
           expose:
             label: مثبت
@@ -139,6 +153,9 @@ display:
           label: العمليات
           text: عرض
       filters:
+        in_draft:
+          expose:
+            label: 'Est un brouillon'
         sticky:
           expose:
             label: مثبت

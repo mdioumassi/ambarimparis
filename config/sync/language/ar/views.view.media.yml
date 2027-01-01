@@ -1,4 +1,5 @@
 label: وسائط
+description: 'Trouver et gérer des media.'
 display:
   default:
     display_title: الافتراضي
@@ -11,6 +12,7 @@ display:
           label: 'النسخة المصغرة'
           separator: ', '
         name:
+          label: 'Nom du média'
           separator: ', '
         bundle:
           label: النوع
@@ -31,6 +33,11 @@ display:
           label: العمليات
       pager:
         options:
+          tags:
+            next: 'Suivant ›'
+            previous: '‹ Précédent'
+            first: '« Premier'
+            last: 'Dernier »'
           expose:
             items_per_page_label: 'العناصر لكل صفحة'
             items_per_page_options_all_label: '- الكل -'
@@ -42,7 +49,13 @@ display:
           exposed_sorts_label: 'فرز حسب'
           sort_asc_label: تصاعدي
           sort_desc_label: تنازلي
+      empty:
+        area_text_custom:
+          content: 'Aucun média disponible.'
       filters:
+        name:
+          expose:
+            label: 'Nom du média'
         bundle:
           expose:
             label: النوع
@@ -50,6 +63,7 @@ display:
           expose:
             label: صحيح
           group_info:
+            label: 'Statut de publication'
             group_items:
               1:
                 title: منشور

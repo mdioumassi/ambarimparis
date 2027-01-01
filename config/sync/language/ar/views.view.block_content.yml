@@ -1,7 +1,9 @@
+label: 'Blocs de contenu'
 display:
   default:
     display_title: الافتراضي
     display_options:
+      title: 'Blocs de contenu'
       fields:
         info:
           label: 'وصف الصندوق'
@@ -15,6 +17,9 @@ display:
           label: العمليات
       pager:
         options:
+          tags:
+            next: 'Suivant ›'
+            previous: '‹ Précédent'
           expose:
             items_per_page_label: 'العناصر لكل صفحة'
             items_per_page_options_all_label: '- الكل -'
